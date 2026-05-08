@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package order;
+
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest)
+      returns (OrderResponse);
+
+  rpc GetOrder(GetOrderRequest)
+      returns (OrderResponse);
+
+  rpc StreamOrders(Empty)
+      returns (stream OrderResponse);
+
+  rpc HealthCheck(Empty)
+      returns (HealthResponse);
+}
+
+message Empty {}
+
+message CreateOrderRequest {
+  string user_id = 1;
+  repeated string items = 2;
+}
+
+message GetOrderRequest {
+  string order_id = 1;
+}
+
+message OrderResponse {
+  string order_id = 1;
+  string user_id = 2;
+  repeated string items = 3;
+  string status = 4;
+}
+
+message HealthResponse {
+  string status = 1;
+}
