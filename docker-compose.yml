@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  server:
+    build: .
+    container_name: grpc-order-server
+    ports:
+      - "50051:50051"
+
+  client:
+    build: .
+    container_name: grpc-order-client
+    depends_on:
+      - server
+    command: ["python", "client/client.py"]

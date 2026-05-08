@@ -55,6 +55,34 @@ python server/app.py
 python client/client.py
 ```
 
+## Docker
+
+### Build image
+
+```bash
+docker build -t grpc-sample .
+```
+
+### Run server container
+
+```bash
+docker run --rm -p 50051:50051 grpc-sample
+```
+
+### Run with Docker Compose
+
+Start server:
+
+```bash
+docker compose up server --build
+```
+
+Run client against server:
+
+```bash
+docker compose run --rm client
+```
+
 ## RPC Methods
 
 ### CreateOrder
